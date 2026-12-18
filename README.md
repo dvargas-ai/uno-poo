@@ -10,6 +10,8 @@ de **Programación Orientada a Objetos** a lo largo de dos parciales:
 Este repositorio mantiene **las dos versiones lado a lado** para que se pueda seguir
 de principio a fin la evolución de Java a Python.
 
+> **EN:** Console UNO game written in Java and then migrated to Python for an Object-Oriented Programming course. The Python version adds saving and resuming games.
+
 ## Equipo
 
 - Aaron Lopez
@@ -31,7 +33,7 @@ Me encargué de la **versión en Python** (2do parcial), en [`python-version/`](
 ```
 .
 ├── README.md
-├── .gitignore
+├── .vscode/            # configuración del botón Run
 ├── java-version/       # 1er parcial: Java (sin guardado)
 │   ├── README.md
 │   └── src/uno/
