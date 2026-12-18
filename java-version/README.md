@@ -1,38 +1,38 @@
-# UNO — Java version (1st midterm)
+# UNO: versión Java (1er parcial)
 
-Original object-oriented implementation of the UNO game in Java.
-This is the **first-midterm** version: it plays a **single game per run** and
-has **no save/resume feature** (that was added later in the Python version).
+Implementación orientada a objetos original del juego UNO en Java.
+Es la versión del **primer parcial**: juega **una sola partida por ejecución** y
+**no tiene la función de guardar y reanudar** (se agregó después, en la versión de Python).
 
-See the [main README](../README.md) for the full project overview, UML diagram
-and the Java → Python comparison.
+Consulta el [README principal](../README.md) para ver la descripción completa del proyecto,
+el diagrama UML y la comparación Java → Python.
 
-## Requirements
+## Requisitos
 
-- JDK 17 or higher (`javac` and `java` on your PATH).
+- JDK 17 o superior (`javac` y `java` en el PATH).
 
-## Compile and run
+## Compilar y ejecutar
 
-From the `java-version/` folder:
+Desde la carpeta `java-version/`:
 
 ```bash
 javac -d out -sourcepath src src/uno/Main.java
 java -cp out uno.Main
 ```
 
-`-sourcepath src` lets the compiler find and build every class in the `uno`
-package automatically. Do **not** compile `Main.java` on its own — it depends on
-the other classes.
+`-sourcepath src` permite que el compilador encuentre y compile automáticamente todas las
+clases del paquete `uno`. **No** compiles `Main.java` solo: depende de las
+demás clases.
 
-## Structure
+## Estructura
 
 ```
 src/uno/
-├── Main.java              # Entry point
+├── Main.java              # Punto de entrada
 ├── models/
 │   ├── Card.java
 │   ├── Deck.java
 │   └── Player.java
 └── game/
-    └── UnoGame.java       # Game logic, turns and rules
+    └── UnoGame.java       # Lógica del juego, turnos y reglas
 ```

@@ -1,36 +1,36 @@
-# UNO Game — Java & Python (OOP)
+# Juego UNO: Java y Python (POO)
 
-Console implementation of the classic **UNO** card game, built for the
-**Object-Oriented Programming** course across two midterms:
+Implementación por consola del clásico juego de cartas **UNO**, hecha para la materia
+de **Programación Orientada a Objetos** a lo largo de dos parciales:
 
-- **1st midterm — Java:** the original object-oriented implementation.
-- **2nd midterm — Python:** the same game migrated to Python, **plus a new
-  save/resume feature**.
+- **1er parcial (Java):** la implementación orientada a objetos original.
+- **2do parcial (Python):** el mismo juego migrado a Python, **más una nueva función
+  para guardar y reanudar partidas**.
 
-This repository keeps **both versions side by side** so the evolution from Java
-to Python can be followed end to end.
+Este repositorio mantiene **las dos versiones lado a lado** para que se pueda seguir
+de principio a fin la evolución de Java a Python.
 
-## Team
+## Equipo
 
 - Aaron Lopez
-- Damian Vargas
+- Damián Vargas
 - Francisco Quezada
 
-**Course:** Object-Oriented Programming
+**Materia:** Programación Orientada a Objetos
 
-## Repository layout
+## Organización del repositorio
 
 ```
 .
 ├── README.md
 ├── .gitignore
-├── java-version/       # 1st midterm — Java (no save feature)
+├── java-version/       # 1er parcial: Java (sin guardado)
 │   ├── README.md
 │   └── src/uno/
 │       ├── Main.java
 │       ├── models/{Card,Deck,Player}.java
 │       └── game/UnoGame.java
-└── python-version/     # 2nd midterm — Python (adds save/resume)
+└── python-version/     # 2do parcial: Python (con guardado y reanudación)
     ├── README.md
     ├── run.py
     ├── docs/STRUCTURE.md
@@ -41,20 +41,20 @@ to Python can be followed end to end.
         └── persistence/storage.py
 ```
 
-## The two versions
+## Las dos versiones
 
-| Version  | Midterm | Language | Save/resume        |
-|----------|---------|----------|--------------------|
-| Java     | 1st     | Java 17+ | No                 |
-| Python   | 2nd     | Python 3.10+ | Yes (`pickle`) |
+| Versión | Parcial | Lenguaje | Guardar/reanudar |
+|---------|---------|----------|------------------|
+| Java    | 1ro     | Java 17+ | No               |
+| Python  | 2do     | Python 3.10+ | Sí (`pickle`) |
 
-Both share the **same object-oriented design** (`Card`, `Deck`, `Player`,
-`UnoGame`) and the same rules. The Python version adds a `persistence` module
-that serializes the game after each turn, so a game can be continued later.
+Las dos comparten **el mismo diseño orientado a objetos** (`Card`, `Deck`, `Player`,
+`UnoGame`) y las mismas reglas. La versión en Python agrega un módulo `persistence`
+que serializa la partida después de cada turno, para poder continuarla más tarde.
 
-## Run
+## Cómo ejecutarlo
 
-### Java version (1st midterm)
+### Versión Java (1er parcial)
 
 ```bash
 cd java-version
@@ -62,44 +62,44 @@ javac -d out -sourcepath src src/uno/Main.java
 java -cp out uno.Main
 ```
 
-### Python version (2nd midterm)
+### Versión Python (2do parcial)
 
 ```bash
 cd python-version
 python run.py
 ```
 
-> **VS Code "Run" button:** this repo ships a `.vscode/settings.json` that
-> configures the *Code Runner* extension so the Run button compiles and runs
-> each version correctly. If you run files by hand, use the commands above
-> (do **not** run `main.py` / `Main.java` in isolation).
+> **Botón "Run" de VS Code:** el repo incluye un `.vscode/settings.json` que
+> configura la extensión *Code Runner* para que el botón Run compile y ejecute
+> bien cada versión. Si ejecutas los archivos a mano, usa los comandos de arriba
+> (**no** ejecutes `main.py` ni `Main.java` por separado).
 
-## How to play
+## Cómo se juega
 
-- You play against the **computer**. Each player starts with **7 cards**.
-- On your turn your hand is shown numbered; type the **index** of the card you
-  want to play.
-- A card is valid if it **matches the color or the number/symbol** of the card
-  on the table.
-- If you have no valid play, you draw a card and lose your turn.
-- The first player to run **out of cards** wins.
+- Juegas contra la **computadora**. Cada jugador empieza con **7 cartas**.
+- En tu turno se muestra tu mano numerada; escribe el **índice** de la carta que
+  quieres jugar.
+- Una carta es válida si **coincide en color o en número/símbolo** con la carta
+  de la mesa.
+- Si no tienes jugada válida, robas una carta y pierdes el turno.
+- Gana el primero que se **quede sin cartas**.
 
-### Cards
+### Cartas
 
-| Symbol  | Meaning                |
+| Símbolo | Significado            |
 |---------|------------------------|
-| `0`-`9` | Number card            |
-| `^`     | Skip turn              |
-| `&`     | Reverse                |
-| `%`     | Color change           |
-| `+2`    | Opponent draws 2       |
-| `+4`    | Opponent draws 4       |
+| `0`-`9` | Carta de número        |
+| `^`     | Salta el turno         |
+| `&`     | Reversa                |
+| `%`     | Cambio de color        |
+| `+2`    | El rival roba 2        |
+| `+4`    | El rival roba 4        |
 
-Colors: **R** (red), **Y** (yellow), **G** (green), **B** (blue), **W** (black/wild).
+Colores: **R** (rojo), **Y** (amarillo), **G** (verde), **B** (azul), **W** (negro/comodín).
 
-## Class diagram (UML)
+## Diagrama de clases (UML)
 
-The design is identical in both languages.
+El diseño es idéntico en los dos lenguajes.
 
 ```mermaid
 classDiagram
@@ -142,40 +142,40 @@ classDiagram
         -applyEffect(card, player)
     }
 
-    UnoGame "1" *-- "1" Deck : composes
-    UnoGame "1" *-- "2" Player : composes
-    Deck "1" o-- "*" Card : holds
-    Player "1" o-- "*" Card : hand
+    UnoGame "1" *-- "1" Deck : compone
+    UnoGame "1" *-- "2" Player : compone
+    Deck "1" o-- "*" Card : contiene
+    Player "1" o-- "*" Card : mano
 ```
 
-> GitHub renders this diagram automatically when viewing the README.
+> GitHub dibuja este diagrama automáticamente al ver el README.
 
-## From Java to Python
+## De Java a Python
 
-These are the main differences applied during the migration (2nd midterm):
+Estas son las principales diferencias aplicadas en la migración (2do parcial):
 
-| Concept                  | Java                                    | Python                                  |
-|--------------------------|-----------------------------------------|-----------------------------------------|
-| Class definition         | `public class Card { ... }`             | `class Card:`                           |
-| Fields + getters/setters | Private fields + `getX()` methods       | Direct attributes / `@dataclass`        |
-| Constructor              | `public Card(String color) { ... }`     | `def __init__(self, color):`            |
-| Typing                   | Static and mandatory (`String color`)   | Dynamic, with optional type hints       |
-| Lists                    | `ArrayList<Card>`                       | `list[Card]`                            |
-| Instance reference       | `this`                                  | `self` (explicit in every method)       |
-| Console input            | `Scanner.nextLine()`                    | `input()`                               |
-| Serialization (saving)   | (not implemented in 1st midterm)        | `pickle` module                         |
-| Entry point              | `public static void main(String[])`     | `if __name__ == "__main__":`            |
-| Printing                 | `System.out.println(...)`               | `print(...)`                            |
+| Concepto                    | Java                                    | Python                                  |
+|-----------------------------|-----------------------------------------|-----------------------------------------|
+| Definición de clase         | `public class Card { ... }`             | `class Card:`                           |
+| Atributos + getters/setters | Atributos privados + métodos `getX()`   | Atributos directos / `@dataclass`       |
+| Constructor                 | `public Card(String color) { ... }`     | `def __init__(self, color):`            |
+| Tipado                      | Estático y obligatorio (`String color`) | Dinámico, con anotaciones de tipo opcionales |
+| Listas                      | `ArrayList<Card>`                       | `list[Card]`                            |
+| Referencia a la instancia   | `this`                                  | `self` (explícito en cada método)       |
+| Entrada por consola         | `Scanner.nextLine()`                    | `input()`                               |
+| Serialización (guardado)    | (no implementado en el 1er parcial)     | módulo `pickle`                         |
+| Punto de entrada            | `public static void main(String[])`     | `if __name__ == "__main__":`            |
+| Imprimir                    | `System.out.println(...)`               | `print(...)`                            |
 
-**The feature added in the Python version** was **saving and resuming a game**
-(`python-version/src/uno/persistence/storage.py`), implemented with `pickle`.
+**La función agregada en la versión de Python** fue **guardar y reanudar una partida**
+(`python-version/src/uno/persistence/storage.py`), implementada con `pickle`.
 
-## OOP concepts applied
+## Conceptos de POO aplicados
 
-- **Encapsulation:** each class manages its own state (the `Player`'s hand, the
-  `Deck`'s cards).
-- **Abstraction:** `Card`, `Deck` and `Player` model real game entities with
-  clear methods.
-- **Composition:** `UnoGame` is composed of one `Deck` and two `Player` objects.
-- **Separation of concerns:** models, game logic and (in Python) persistence
-  live in separate packages.
+- **Encapsulamiento:** cada clase maneja su propio estado (la mano del `Player`, las
+  cartas del `Deck`).
+- **Abstracción:** `Card`, `Deck` y `Player` modelan entidades reales del juego con
+  métodos claros.
+- **Composición:** `UnoGame` está compuesto por un `Deck` y dos objetos `Player`.
+- **Separación de responsabilidades:** los modelos, la lógica del juego y (en Python)
+  la persistencia viven en paquetes separados.

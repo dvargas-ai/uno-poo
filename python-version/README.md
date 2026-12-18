@@ -1,46 +1,46 @@
-# UNO — Python version (2nd midterm)
+# UNO: versión Python (2do parcial)
 
-The UNO game migrated from Java to Python, **plus a new save/resume feature**.
-This is the **second-midterm** version: the game is saved automatically after
-each turn, so a game in progress can be continued later.
+El juego UNO migrado de Java a Python, **más una nueva función para guardar y reanudar partidas**.
+Es la versión del **segundo parcial**: la partida se guarda automáticamente después de
+cada turno, así que una partida en curso se puede continuar más tarde.
 
-See the [main README](../README.md) for the full project overview, UML diagram
-and the Java → Python comparison.
+Consulta el [README principal](../README.md) para ver la descripción completa del proyecto,
+el diagrama UML y la comparación Java → Python.
 
-## Requirements
+## Requisitos
 
-- Python 3.10 or higher (standard library only, no external dependencies).
+- Python 3.10 o superior (solo la biblioteca estándar, sin dependencias externas).
 
-## Run
+## Cómo ejecutarlo
 
 ```bash
 python run.py
 ```
 
-## How to play
+## Cómo se juega
 
-- You play against the **computer**. Each player starts with **7 cards**.
-- On your turn your hand is shown numbered; type the **index** of the card to
-  play.
-- A card is valid if it **matches the color or the number/symbol** of the card
-  on the table.
-- If you have no valid play, you draw a card and lose your turn.
-- The first player to run **out of cards** wins.
+- Juegas contra la **computadora**. Cada jugador empieza con **7 cartas**.
+- En tu turno se muestra tu mano numerada; escribe el **índice** de la carta que
+  quieres jugar.
+- Una carta es válida si **coincide en color o en número/símbolo** con la carta
+  de la mesa.
+- Si no tienes jugada válida, robas una carta y pierdes el turno.
+- Gana el primero que se **quede sin cartas**.
 
-## Saving the game
+## Guardar la partida
 
-The game is saved automatically after every turn to `savegame.dat` using the
-`pickle` module. When the game starts, if a saved game exists, you are offered
-to resume it. When the game ends, the file is deleted automatically.
+La partida se guarda automáticamente después de cada turno en `savegame.dat` usando el
+módulo `pickle`. Al iniciar el juego, si existe una partida guardada, te ofrece
+reanudarla. Cuando la partida termina, el archivo se borra automáticamente.
 
-## Structure
+## Estructura
 
 ```
-run.py                    # Launcher (python run.py)
-docs/STRUCTURE.md         # Object-oriented design explanation
+run.py                    # Lanzador (python run.py)
+docs/STRUCTURE.md         # Explicación del diseño orientado a objetos
 src/uno/
-├── main.py               # Start menu: new game or resume
+├── main.py               # Menú de inicio: partida nueva o reanudar
 ├── models/               # card.py, deck.py, player.py
 ├── game/                 # uno_game.py
-└── persistence/          # storage.py (save/load)
+└── persistence/          # storage.py (guardar/cargar)
 ```
