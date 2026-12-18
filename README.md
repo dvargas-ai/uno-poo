@@ -18,6 +18,14 @@ de principio a fin la evolución de Java a Python.
 
 **Materia:** Programación Orientada a Objetos
 
+### Mi parte: la versión en Python
+
+Me encargué de la **versión en Python** (2do parcial), en [`python-version/`](python-version):
+
+- **La migración de Java a Python** de todo el diseño orientado a objetos (`Card`, `Deck`, `Player`, `UnoGame`), adaptándolo a Python: `dataclass`, anotaciones de tipo y paquetes separados para modelos, lógica del juego y persistencia.
+- **La función nueva de guardar y reanudar partidas** con `pickle` (`persistence/storage.py`): la partida se guarda después de cada turno, se ofrece reanudarla al iniciar y el archivo se borra al terminar.
+- **El menú de inicio** (`main.py`), el lanzador `run.py` y la documentación del diseño en [`docs/STRUCTURE.md`](python-version/docs/STRUCTURE.md).
+
 ## Organización del repositorio
 
 ```
